@@ -111,7 +111,7 @@ svg{display:block}
 /* Quellenverweis am Punkt: führt zur Originalnotiz */
 .ref{position:relative;display:inline-grid;place-items:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px;border-radius:7px;vertical-align:1px;font:650 12px/1 Sora,sans-serif;background:color-mix(in oklab,var(--glow) 42%,#fff);color:var(--deep)}
 .ref::after{content:"";position:absolute;inset:-9px -3px}
-.nb,.tools button{white-space:nowrap}
+.nb,.tools button,.tools a{white-space:nowrap}
 .src .ref{margin:0;flex:none}
 .clash{margin:4px 20px 18px 66px;padding:14px 0 2px;border-radius:14px;background:#fff;border:1.5px solid color-mix(in oklab,var(--deep) 45%,#fff)}
 .clash b{display:block;padding:0 16px 10px;font-size:15px;line-height:1.35}
@@ -193,6 +193,18 @@ details[open]>summary .chev{transform:rotate(90deg)}
 /* Dialoge */
 dialog{border:0;padding:0;color:inherit;max-width:440px;width:100%;max-height:none}
 dialog::backdrop{background:#0009}
+.acts{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 12px 76px}.acts .addpic{margin:0}
+.pr{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:start;border-top:1px solid color-mix(in oklab,var(--deep) 14%,transparent);padding:4px 0}
+.pr.sub{padding-left:22px}
+.pr img{max-width:100%;max-height:150px;border-radius:10px;margin:6px 0}
+.pr .do{display:flex}
+.pr .do button,.es .weg{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--deep)}
+.pr .do .ico{width:21px;height:21px}
+.pr.off>:first-child{opacity:.45;text-decoration:line-through}
+.es .weg,.es .neu{display:inline-flex;width:auto;padding:0 8px;font-size:14px;font-weight:600;align-items:center;min-height:44px}
+.es .weg{color:#a3151c;margin-left:auto}.es .tun{display:flex;margin-inline:-8px}
+.es{margin-bottom:18px}
+.sheet .del{margin-top:10px;width:100%;min-height:44px}
 .sheet{margin:auto auto 0;border-radius:26px 26px 0 0;padding:22px 22px max(22px,env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);max-height:92dvh;overflow-y:auto}
 .sheet[open]{animation:up .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(60%)}}
@@ -249,7 +261,7 @@ dialog::backdrop{background:#0009}
 .result textarea{display:block;width:100%;border:0;background:none;resize:none;field-sizing:content;padding:6px 8px;margin-inline:-8px;width:calc(100% + 16px);border-radius:10px}
 .result .rt{font-size:24px;line-height:1.2;font-weight:750;letter-spacing:-.035em}
 .result .rh{font-size:16.5px;font-weight:680;letter-spacing:-.01em;margin-top:16px}
-.result .rb{font:420 17px/1.55 Literata,Georgia,serif}
+.result .rb,.result .pt{font:420 17px/1.55 Literata,Georgia,serif}
 .result p{font-size:14px;margin-bottom:10px}
 .del{display:block;margin:22px auto 0;padding:10px 14px;font-weight:600;color:#a3151c}
 
@@ -311,6 +323,9 @@ dialog::backdrop{background:#0009}
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M8 9h8M8 12h8M8 15h5"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
   <symbol id="i-txt" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1zM14.500 6.500l3 3"/></symbol>
+  <symbol id="i-weg" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></symbol>
@@ -342,6 +357,12 @@ dialog::backdrop{background:#0009}
   <div class="foot" id="rFoot"><button class="save" id="rSave">Speichern</button></div>
 </dialog>
 
+<dialog id="edit" class="full light" aria-label="Kapitel bearbeiten">
+  <div class="top"><button class="round" data-act="editX" aria-label="Schließen ohne Speichern"><svg class="ico"><use href="#i-x"/></svg></button><span>Kapitel bearbeiten</span></div>
+  <div class="result" id="eBody"></div>
+  <div class="foot"><button class="save" id="eSave">Speichern</button></div>
+</dialog>
+
 <dialog id="scan" class="full" aria-label="Seite scannen">
   <div class="top"><button class="round" data-close aria-label="Schließen"><svg class="ico"><use href="#i-x"/></svg></button><span>Seite scannen</span></div>
   <div class="lens"><img id="sImg" alt="Dein Foto der Buchseite" hidden><p id="sHint" role="status"></p><div class="beam"></div></div>
@@ -365,17 +386,19 @@ dialog::backdrop{background:#0009}
 <dialog id="addTheme" class="sheet" aria-labelledby="tT"><form method="dialog">
   <h3 id="tT">Neues Thema</h3>
   <label>Worum geht es?<input id="tName" required maxlength="60" autocomplete="off"></label>
-  <button class="save">Thema anlegen</button>
+  <button class="save" id="tGo">Thema anlegen</button>
+  <button class="del" type="button" id="tDel" hidden>Thema löschen</button>
 </form></dialog>
 
 <dialog id="addSrc" class="sheet" aria-labelledby="qT"><form method="dialog">
   <h3 id="qT">Neue Quelle</h3>
-  <div class="seg"><label><input type="radio" name="kind" value="book" checked>Buch</label><label><input type="radio" name="kind" value="video">YouTube-Video</label></div>
+  <div class="seg" id="qKind"><label><input type="radio" name="kind" value="book" checked>Buch</label><label><input type="radio" name="kind" value="video">YouTube-Video</label></div>
   <label class="pick" id="qPick"><span class="pic book" id="qThumb"></span><span id="qHint"></span><input type="file" accept="image/*" id="qFile"></label>
   <label id="qUrlRow">Link zum Video<input id="qUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…"></label>
   <label>Titel<input id="qTitle" required autocomplete="off"></label>
   <label><span id="qByL"></span><input id="qBy" autocomplete="off"></label>
-  <button class="save">Quelle hinzufügen</button>
+  <button class="save" id="qGo">Quelle hinzufügen</button>
+  <button class="del" type="button" id="qDel" hidden>Quelle löschen</button>
 </form></dialog>
 
 <dialog id="backup" class="sheet" aria-labelledby="bT">
@@ -457,7 +480,7 @@ let wartet = false;
 function frisch(keys) {
   if (keys.every(k => k.startsWith('entwurf/')) && !$('#write').open) { drafts = entwuerfe(); return; }
   if (document.querySelector('dialog[open]')) { wartet = true; return; }
-  wartet = false; aufbauen(); $('#pager') ? redraw() : home();
+  const da = cur?.id; wartet = false; aufbauen(); if ($('#pager') && cur?.id !== da) { location.hash = ''; return; } $('#pager') ? redraw() : home();
 }
 document.addEventListener('close', () => setTimeout(() => { if (wartet) frisch(['']); }), true);
 const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -600,7 +623,7 @@ function body(p, refs, at) {
   const ids = r => r?.map(x => x.c.src).join(), li = x => `<li${x.t ? '' : ' class="solo"'}${x.at ? ` data-at="${x.at}"` : ''}>`, pics = x => x.pics.map(own).join('');
   return `<ul class="body">${top.map(x => `${li(x)}${tail(inline(x.t), badge(x.r))}${x.sub.length ? `<ul class="sub">${x.sub.map(y => `${li(y)}${tail(inline(y.t), ids(y.r) === ids(x.r) ? '' : badge(y.r))}${pics(y)}</li>`).join('')}</ul>` : ''}${pics(x)}</li>`).join('')}</ul>`;
 }
-const addPic = at => at ? `<button class="addpic" data-act="pics" data-to="${at}">${ico('img')}Bild hinzufügen</button>` : '';
+const addPic = (at, i) => `<div class="acts">${at ? `<button class="addpic" data-act="pics" data-to="${at}">${ico('img')}Bild hinzufügen</button>` : ''}<button class="addpic edit" data-act="edit" data-i="${i}">${ico('txt')}Bearbeiten</button></div>`;
 /* Zusammengeführter Punkt: Stelle in der Originalnotiz, samt Bildern, die dort direkt dahinter liegen */
 const spot = r => { if (!r) return ''; const p = r.c.sections[r.i]?.p.indexOf(r.o) ?? -1; return p < 0 || !cur.chapters.includes(r.c) ? '' : `${cur.chapters.indexOf(r.c)}.${r.i}.${p}`; };
 const behind = r => { const p = r.c.sections[r.i]?.p || [], out = []; let n = p.indexOf(r.o); if (n >= 0) while (p[n + 1] && isPic(p[n + 1])) out.push(p[++n]); return out; };
@@ -620,7 +643,7 @@ function theme(t) {
   if (cur !== t) filter = null;
   cur = t; tint(t);
   if (focus) filter = focus.page || null;
-  $('#app').innerHTML = `<div class="view"><header class="top sub"><button class="round" data-act="back" aria-label="Zurück zu allen Themen">${ico('back')}</button><h2 class="title">${nameHtml(t.name)}</h2><button class="round" data-act="find" aria-label="Suchen">${ico('find')}</button></header>
+  $('#app').innerHTML = `<div class="view"><header class="top sub"><button class="round" data-act="back" aria-label="Zurück zu allen Themen">${ico('back')}</button><h2 class="title">${nameHtml(t.name)}</h2><button class="round" data-act="themeEdit" aria-label="Thema umbenennen oder löschen">${ico('txt')}</button><button class="round" data-act="find" aria-label="Suchen">${ico('find')}</button></header>
     <nav class="sources" id="sources" aria-label="Quellen">${t.sources.length ? `<button class="src" data-src="">${ico('stack')}<span class="n">Alles zusammen</span></button>` : ''}${t.sources.map((s, i) => `<button class="src" data-src="${s.id}" aria-label="Quelle ${i + 1}: ${esc(s.title)}">${pic(s)}<span class="ref">${i + 1}</span><span class="n">${esc(s.kind === 'video' && s.by || s.title)}</span></button>`).join('')}<button class="src" data-act="source">${ico('plus')}<span class="n">Quelle</span></button></nav>
     <div class="pager" id="pager">${[null, ...t.sources].map(page).join('')}</div>${bar('float')}</div>`;
   const pager = $('#pager');
@@ -647,26 +670,26 @@ function reveal(c, i, flash) {
   if (flash) { hit.classList.remove('flash'); void hit.offsetWidth; hit.classList.add('flash'); }
 }
 /* Punkte gelöschter Notizen ausblenden, leere Abschnitte und Kapitel ebenso */
-const alive = m => m && m.map(c => ({...c, sections: c.sections.map(x => ({...x, parts: x.parts.map(p => ({...p, list: p.list.filter(l => !l.r.length || l.r.some(r => cur.chapters.includes(r.c)))})).filter(p => p.list.length)})).filter(x => x.parts.length)})).filter(c => c.sections.length);
+const alive = m => m && m.map(c => ({...c, von: c, sections: c.sections.map(x => ({...x, von: x, parts: x.parts.map(p => ({...p, list: p.list.filter(l => !l.r.length || l.r.some(r => cur.chapters.includes(r.c)))})).filter(p => p.list.length)})).filter(x => x.parts.length)})).filter(c => c.sections.length);
 function page(s) {
   const m = s ? null : alive(cur.merged), loose = m ? cur.chapters.filter(c => !c.src && !c.fresh) : [], list = cur.chapters.filter(c => s ? c.src === s.id : !m || c.fresh), n = (m ? m.length : 0) + list.length;
   const tools = n ? `<div class="tools"><span>${n} Kapitel${m ? ' nach Themen' : ''}</span><button data-act="all">Alles aufklappen</button></div>` : '';
-  const about = s ? `<div class="about">${pic(s)}<span><b>${esc(s.title)}</b><small>${esc(s.by || '')}</small>${s.url ? `<div class="tools" style="padding:0"><a href="${esc(s.url)}" target="_blank" rel="noopener">Video öffnen</a></div>` : ''}</span></div>` : '';
+  const about = s ? `<div class="about">${pic(s)}<span><b>${esc(s.title)}</b><small>${esc(s.by || '')}</small><div class="tools" style="padding:0;justify-content:start;flex-wrap:wrap;gap:0 18px">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Video öffnen</a>` : ''}<button data-act="srcEdit" data-id="${s.id}">Quelle bearbeiten</button></div></span></div>` : '';
   const empty = `<div class="empty"><b>${s ? 'Noch nichts aus dieser Quelle.' : 'Hier ist noch Platz.'}</b>${s ? 'Schreib eine Notiz und wähle sie als Quelle aus.' : 'Schreib deine erste Notiz oder füge ein Buch oder Video als Quelle hinzu.'}</div>`;
   return `<section class="paper" aria-label="${s ? esc(s.title) : 'Alles zusammen'}">${about}${tools}${m ? m.map(merged).join('') : ''}${m && list.length ? '<h3 class="fresh">Neu, noch nicht einsortiert</h3>' : ''}${list.map(c => chapter(c, !s)).join('')}${loose.length ? '<h3 class="fresh">Originalnotizen ohne Quelle</h3>' + loose.map(c => chapter(c, true)).join('') : ''}${n ? '' : empty}</section>`;
 }
 function merged(c) {
   const used = cur.sources.filter(s => c.sections.some(x => x.parts.some(p => p.list.some(l => l.r.some(r => r.c.src === s.id)))));
-  return `<details class="chap"><summary><span class="duo">${used.slice(0, 2).map(s => pic(s)).join('') || ico('txt', 'none')}</span><span><h3>${esc(c.title)}</h3><small>${used.length > 1 ? `Aus ${used.length} Quellen` : used.length ? `Aus Quelle ${num(used[0].id)}` : 'Eigene Notizen'}</small></span>${ico('chev', 'chev')}</summary>
-    ${c.sections.map(x => `<details class="sec"><summary>${ico('chev', 'chev')}<span>${esc(x.h)}${x.parts.some(p => p.x) ? '<small>Quellen gehen auseinander</small>' : ''}</span></summary>${x.parts.map(mergedPart).join('')}${addPic(spot(x.parts.findLast(p => !p.x)?.list.at(-1).r[0]))}${figs(x)}</details>`).join('')}</details>`;
+  return `<details class="chap" data-m="${cur.merged.indexOf(c.von)}"><summary><span class="duo">${used.slice(0, 2).map(s => pic(s)).join('') || ico('txt', 'none')}</span><span><h3>${esc(c.title)}</h3><small>${used.length > 1 ? `Aus ${used.length} Quellen` : used.length ? `Aus Quelle ${num(used[0].id)}` : 'Eigene Notizen'}</small></span>${ico('chev', 'chev')}</summary>
+    ${c.sections.map(x => `<details class="sec"><summary>${ico('chev', 'chev')}<span>${esc(x.h)}${x.parts.some(p => p.x) ? '<small>Quellen gehen auseinander</small>' : ''}</span></summary>${x.parts.map(mergedPart).join('')}${addPic(spot(x.parts.findLast(p => !p.x)?.list.at(-1).r[0]), c.von.sections.indexOf(x.von))}${figs(x)}</details>`).join('')}<button class="chapedit" data-act="edit">Kapitel bearbeiten oder löschen</button></details>`;
 }
 function chapter(c, showSrc) {
   const s = srcOf(cur, c.src), n = cur.chapters.indexOf(c);
-  const sec = (x, i) => body(x.p, null, p => `${n}.${i}.${p}`) + figs(x) + addPic(`${n}.${i}.${x.p.length - 1}`);
+  const sec = (x, i) => body(x.p, null, p => `${n}.${i}.${p}`) + figs(x) + addPic(`${n}.${i}.${x.p.length - 1}`, i);
   return `<details class="chap" data-ch="${cur.chapters.indexOf(c)}"><summary>${s ? pic(s) : ico('txt', 'none')}<span><h3>${esc(c.title)}</h3><small>${s ? esc([showSrc ? (s.kind === 'book' ? 'Buch' : 'Video') : '', c.pos].filter(Boolean).join(', ')) : 'Eigener Gedanke'}</small></span>${ico('chev', 'chev')}</summary>
     ${c.sections.map((x, i) => !x.h ? sec(x, i) : `<details class="sec" data-sec="${i}"><summary>${ico('chev', 'chev')}<span>${esc(x.h)}</span></summary>${sec(x, i)}</details>`).join('')}
     ${c.raw ? `<details class="sec orig"><summary>${ico('chev', 'chev')}<span>Mein Originaltext</span></summary><div class="body raw">${esc(c.raw.replace(/\n*\[Bild:[a-z0-9]+\]/g, ''))}</div></details>` : ''}
-    ${c.fresh ? '<button class="chapedit" data-act="sort">Von der KI einsortieren lassen</button>' : ''}<button class="chapedit" data-act="edit">Kapitel bearbeiten</button></details>`;
+    ${c.fresh ? '<button class="chapedit" data-act="sort">Von der KI einsortieren lassen</button>' : ''}<button class="chapedit" data-act="edit">Kapitel bearbeiten oder löschen</button></details>`;
 }
 
 /* Neu zeichnen, ohne dass Aufgeklapptes zuklappt oder die Stelle verloren geht */
@@ -697,7 +720,7 @@ const zone = e => {
   const w = e.target.closest?.('#write'); if (w) return [$('#wText'), $('#wText')];
   const rs = e.target.closest?.('.rs'); if (rs) return [rs, rs.querySelector('.rb')];
   const li = e.target.closest?.('[data-at]'); if (li) return [li, li.dataset.at];
-  const box = e.target.closest?.('.sec:not(.orig)') || e.target.closest?.('.chap'), b = box?.querySelector('.addpic');
+  const box = e.target.closest?.('.sec:not(.orig)') || e.target.closest?.('.chap'), b = box?.querySelector('.addpic[data-to]');
   return b && (box.matches('.sec') || !box.querySelector('.sec:not(.orig)')) ? [box.querySelector('summary'), b.dataset.to] : null;
 };
 const unmark = () => document.querySelectorAll('.drop').forEach(x => x.classList.remove('drop'));
@@ -827,17 +850,111 @@ function weave(t, ch, secs, base) {
   });
   t.merged = m; return packMerged(t);
 }
-/* Kapitel bearbeitet: geänderte Zeilen auch in der Zusammenführung nachziehen */
-function follow(t, ch, old) {
-  if (!t.merged) return; let hit = false;
-  t.merged.forEach(m => m.sections.forEach(x => x.parts.forEach(p => p.list.forEach(l => l.r.forEach(r => {
-    const a = old[r.i], b = ch.sections[r.i]?.p; if (r.c !== ch || !a || !b || old.length !== ch.sections.length || a.length !== b.length) return;
-    const n = b[a.indexOf(r.o)]; if (!n || n === r.o) return;
-    if (l.t === r.o) l.t = n; else if ('- ' + l.t === r.o) l.t = n.replace(/^- /, '');
-    r.o = n; hit = true;
-  })))));
-  if (hit) packMerged(t);
+/* ---------- Bearbeiten und löschen ----------
+   Jeder Punkt der Zusammenführung kennt seine Originalzeilen. Änderungen wirken deshalb in beide Richtungen. */
+const nackt = t => t.replace(/^- /, ''), wie = (alt, t) => (alt.startsWith('- ') ? '- ' : '') + t;
+const punkte = t => (t.merged || []).flatMap(m => m.sections.flatMap(x => x.parts.flatMap(p => p.list)));
+/* Leere Teile, Abschnitte und Kapitel der Zusammenführung entfernen */
+function putzen(t) {
+  t.merged = t.merged.map(m => ({...m, sections: m.sections.map(x => ({...x, parts: x.parts.filter(p => p.list.length).map(p => p.x && p.list.length < 2 ? {...p, x: ''} : p)})).filter(x => x.parts.length)})).filter(m => m.sections.length);
 }
+/* Leer gewordene Abschnitte einer Originalnotiz entfernen, Verweise nachziehen. Ohne Inhalt verschwindet das Kapitel. */
+function schlank(t, ch) {
+  const neu = []; let k = 0;
+  ch.sections.forEach((x, i) => neu[i] = x.p.length || x.img?.length ? k++ : -1);
+  ch.sections = ch.sections.filter((x, i) => neu[i] >= 0);
+  punkte(t).forEach(l => l.r = l.r.filter(r => r.c !== ch || neu[r.i] >= 0).map(r => r.c === ch ? {...r, i: neu[r.i]} : r));
+  if (ch.sections.length) keep(t, ch); else { t.chapters.splice(t.chapters.indexOf(ch), 1); keep(t, ch, true); }
+}
+let bearb = null;
+function bearbeite(k, m, i) {
+  const secs = (m ? k.sections : k.sections.map(x => ({h: x.h, rows: x.p.map(t => ({t}))}))).map(x => m ? {h: x.h, x, rows: x.parts.flatMap(p => p.list.filter(l => !l.r.length || l.r.some(r => cur.chapters.includes(r.c))).map((l, n) => ({t: l.t, l, streit: n ? '' : p.x})))} : x);
+  bearb = {k, m, secs, neu: false};
+  $('#eBody').innerHTML = `<textarea class="rt" rows="1" aria-label="Kapitelüberschrift">${esc(k.title)}</textarea><p>${m ? 'Was du hier änderst oder löschst, ändert sich auch in der Notiz zur Quelle.' : 'Was du hier änderst oder löschst, ändert sich auch in „Alles zusammen“.'} **fett** und ==markiert== gehen auch.</p>`
+    + secs.map((x, a) => `<div class="es" data-a="${a}"><textarea class="rh" rows="1" aria-label="Überschrift des Abschnitts" placeholder="Überschrift">${esc(x.h)}</textarea>${x.rows.map((r, n) => zeileHtml(r, n)).join('')}<div class="tun">${m ? '' : `<button class="neu" data-e="neu">${ico('plus')}Punkt</button>`}<button class="weg" data-e="abschnitt">Abschnitt löschen</button></div></div>`).join('')
+    + '<button class="del" data-e="kapitel">Kapitel löschen</button>';
+  $('#edit').showModal(); $('#eBody').scrollTop = 0;
+  if (i > 0) $('#eBody').scrollTop = $(`#eBody [data-a="${i}"]`).offsetTop - $('#eBody').offsetTop - 8;
+}
+const zeileHtml = (r, n) => `${r.streit ? `<p><b>Hier gehen die Quellen auseinander:</b> ${esc(r.streit)}</p>` : ''}<div class="pr${r.t.startsWith('- ') ? ' sub' : ''}" data-n="${n}">${isPic(r.t) ? `<div>${strip(r.t) || 'Bild'}</div>` : `<textarea class="pt" rows="1" aria-label="Punkt">${esc(nackt(r.t))}</textarea>`}<div class="do">${isPic(r.t) && !bearb.m ? `<button data-e="hoch" aria-label="Bild nach oben">${ico('up')}</button>` : ''}<button data-e="weg" aria-label="Punkt löschen">${ico('weg')}</button></div></div>`;
+const aus = (el, x) => { el.classList.toggle('off', x); const f = el.querySelector('.pt'), b = el.querySelector('[data-e=weg]'); if (f) f.readOnly = x; b.innerHTML = ico(x ? 'undo' : 'weg'); b.setAttribute('aria-label', x ? 'Doch behalten' : 'Punkt löschen'); };
+const abschnittAus = es => { const l = [...es.querySelectorAll('.pr')], x = es.dataset.weg !== '1'; es.dataset.weg = x ? 1 : ''; l.forEach(r => aus(r, x)); es.querySelector('.weg').textContent = x ? 'Abschnitt behalten' : 'Abschnitt löschen'; };
+$('#eBody').addEventListener('input', () => bearb.neu = true);
+$('#eBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-e]'), es = b?.closest('.es'), pr = b?.closest('.pr'); if (!b) return; const art = b.dataset.e;
+  if (art === 'kapitel') return kapitelWeg();
+  bearb.neu = true;
+  if (art === 'abschnitt') return abschnittAus(es);
+  if (art === 'hoch') { const v = pr.previousElementSibling; if (v?.matches('.pr')) { v.before(pr); b.focus(); } return; }
+  if (art === 'neu') { es.querySelector('.tun').insertAdjacentHTML('beforebegin', zeileHtml({t: ''}, '')); return [...es.querySelectorAll('.pt')].at(-1).focus(); }
+  const x = !pr.classList.contains('off'); aus(pr, x);
+  if (!x && es.dataset.weg) { es.dataset.weg = ''; es.querySelector('.weg').textContent = 'Abschnitt löschen'; }
+  if (!pr.classList.contains('sub')) for (let n = pr.nextElementSibling; n?.matches('.pr.sub'); n = n.nextElementSibling) aus(n, x); // Unterpunkte gehen mit
+});
+const editX = () => { if (!bearb.neu || confirm('Änderungen verwerfen?')) $('#edit').close(); };
+$('#edit').addEventListener('cancel', e => { e.preventDefault(); editX(); });
+function kapitelWeg() {
+  if (!confirm(bearb.m ? 'Dieses Kapitel mit allen Punkten löschen? Die Punkte verschwinden auch aus den Notizen zu den Quellen.' : 'Dieses Kapitel löschen? Seine Punkte verschwinden auch aus „Alles zusammen“.')) return;
+  if (!bearb.m) { const t = cur, c = bearb.k; t.chapters.splice(t.chapters.indexOf(c), 1); keep(t, c, true); $('#edit').close(); return redraw(); }
+  document.querySelectorAll('#eBody .es').forEach(es => { if (es.dataset.weg !== '1') abschnittAus(es); }); speichern();
+}
+const zeilen = es => [...es.querySelectorAll('.pr')].map(el => ({el, r: bearb.secs[es.dataset.a].rows[el.dataset.n || -1], t: el.classList.contains('off') ? '' : el.querySelector('.pt') ? el.querySelector('.pt').value.trim() : null}));
+function speichern() {
+  const t = cur, {k, m} = bearb, titel = $('#eBody .rt').value.trim() || 'Ohne Titel', blocks = [...document.querySelectorAll('#eBody .es')];
+  if (m) {
+    const raus = new Set, dran = new Set, alle = punkte(t);
+    k.title = titel;
+    blocks.forEach(es => { bearb.secs[es.dataset.a].x.h = es.querySelector('.rh').value.trim(); zeilen(es).forEach(({r, t: roh}) => {
+      if (roh === null) return; if (!roh) return void raus.add(r.l);
+      const text = nackt(roh.replace(/\s*\n\s*/g, ' ')), alt = r.l.t; if (text === nackt(alt)) return;
+      r.l.t = wie(alt, text);
+      r.l.r.forEach(q => {
+        const p = q.c.sections[q.i]?.p, n = p?.indexOf(q.o) ?? -1, o = q.o; if (n < 0 || nackt(o) !== nackt(alt)) return;
+        p[n] = wie(o, text); dran.add(q.c); alle.forEach(l => l.r.forEach(z => { if (z.c === q.c && z.i === q.i && z.o === o) z.o = p[n]; }));
+      });
+    }); });
+    t.merged.forEach(c => c.sections.forEach(x => x.parts.forEach(p => p.list = p.list.filter(l => !raus.has(l)))));
+    const rest = punkte(t);
+    raus.forEach(l => l.r.forEach(q => { const p = q.c.sections[q.i]?.p, n = p?.indexOf(q.o) ?? -1; if (n < 0 || rest.some(x => x.r.some(z => z.c === q.c && z.i === q.i && z.o === q.o))) return; p.splice(n, 1); dran.add(q.c); }));
+    dran.forEach(c => t.chapters.includes(c) && schlank(t, c));
+  } else {
+    const los = new Map, dazu = [], neu = [];
+    blocks.forEach(es => {
+      const i = +es.dataset.a, p = [], j = neu.length;
+      zeilen(es).forEach(({r, t: roh}) => {
+        const key = r && i + '\n' + r.t;
+        if (roh === null) return void p.push(r.t);
+        const l = roh.split('\n').map(x => x.trim()).filter(Boolean);
+        if (!l.length) { if (r && !los.has(key)) los.set(key, null); return; }
+        l.forEach((x, n) => { if (!n && r) { x = wie(r.t, nackt(x)); los.set(key, {i: j, o: x}); } else dazu.push({i: j, o: x, nach: p.findLast(q => !isPic(q))}); p.push(x); });
+      });
+      if (p.length || k.sections[i].img?.length && es.dataset.weg !== '1') neu.push({...k.sections[i], h: es.querySelector('.rh').value.trim(), p});
+      else dazu.splice(0, Infinity, ...dazu.filter(d => d.i !== j));
+    });
+    if (!neu.length) return kapitelWeg();
+    k.title = titel; k.sections = neu;
+    if (t.merged) {
+      t.merged.forEach(c => c.sections.forEach(x => x.parts.forEach(p => p.list = p.list.filter(l => {
+        const da = l.r.length;
+        l.r = l.r.filter(r => { if (r.c !== k) return true; const z = los.get(r.i + '\n' + r.o); if (!z) return false; if (nackt(l.t) === nackt(r.o)) l.t = wie(l.t, nackt(z.o)); Object.assign(r, z); return true; });
+        return !da || l.r.length;
+      }))));
+      /* Neue Punkte hinter ihren Vorgänger, sonst in denselben Abschnitt, sonst zum selben Kapitel */
+      dazu.forEach(d => {
+        const orte = t.merged.flatMap(c => c.sections.flatMap(x => x.parts.flatMap(p => p.list.map(l => ({x, p, l}))))), hat = f => orte.findLast(({l}) => l.r.some(r => r.c === k && f(r)));
+        const z = hat(r => r.i === d.i && r.o === d.nach) || hat(r => r.i === d.i) || hat(() => true); if (!z) return;
+        const l = {t: d.o, r: [{c: k, i: d.i, o: d.o}]}; if (z.p.x) return void z.x.parts.splice(z.x.parts.indexOf(z.p) + 1, 0, {x: '', list: [l]});
+        let n = z.p.list.indexOf(z.l) + 1; if (!d.o.startsWith('- ')) while (z.p.list[n]?.t.startsWith('- ')) n++; z.p.list.splice(n, 0, l);
+      });
+    }
+    keep(t, k);
+  }
+  if (t.merged) { putzen(t); packMerged(t); }
+  const wo = m ? t.merged.findIndex(c => c.title === titel) : t.chapters.indexOf(k);
+  $('#edit').close(); redraw(); const d = pageOf(filter)?.querySelector(`[data-${m ? 'm' : 'ch'}="${wo}"]`); if (d) d.open = true; toast('Gespeichert.');
+}
+$('#eSave').onclick = speichern;
+
 /* ---------- Gliedern ohne KI: einfache Regel nach Absätzen ---------- */
 function structure(raw) {
   const parts = [], bare = p => p.split('\n').filter(l => !isPic(l)).join('\n').trim();
@@ -846,22 +963,20 @@ function structure(raw) {
   return {title: head(parts[0]), demo: true, sections: parts.map(p => ({h: head(p), p: p.split('\n').map(x => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean)}))};
 }
 let work = null;
-function showResult(ch, isNew, statt) {
-  work = {ch, isNew, statt};
-  $('#rTop').textContent = isNew ? 'Passt das so?' : 'Kapitel bearbeiten';
+function showResult(ch, statt) {
+  work = {ch, statt};
+  $('#rTop').textContent = 'Passt das so?';
   $('#think').hidden = true; $('#rBody').hidden = $('#rFoot').hidden = false;
   const plan = ch.plan;
   $('#rBody').innerHTML = `${plan?.lost.length ? `<div class="notice"><b>Fehlt hier etwas?</b><ul>${plan.lost.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${plan?.hints.length ? `<div class="notice"><b>Der KI ist aufgefallen</b><ul>${plan.hints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${ch.demo ? '<p class="notice">Ohne KI: Dein Text ist nur nach Absätzen geteilt. Einsortieren lassen kannst du ihn später im Kapitel.</p>' : ''}<textarea class="rt" rows="1" aria-label="Kapitelüberschrift">${esc(ch.title)}</textarea>`
     + (ch.sections.some(s => /\*\*|==|^- /m.test(s.p.join('\n'))) ? '<p>**fett**, ==markiert==, „- “ am Zeilenanfang macht einen Unterpunkt.</p>' : '')
     + (ch.sections.some(s => s.p.some(isPic)) ? '<p>Zeilen mit [Bild:…] sind deine Bilder. Verschieb die Zeile, um das Bild zu verschieben.</p>' : '')
-    + ch.sections.map(s => `<div class="rs"><textarea class="rh" rows="1" aria-label="Überschrift" placeholder="Überschrift">${esc(s.h)}</textarea><textarea class="rb" rows="2" aria-label="Inhalt">${esc(s.p.join('\n'))}</textarea><div class="strip">${strip(s.p.join('\n'))}</div><button class="addpic" data-act="pics">${ico('img')}Bild hinzufügen</button>${plan ? relInfo(s, plan) + goalSelect(s, plan, ch.sections) : ''}</div>`).join('')
-    + (isNew ? '' : '<button class="del" id="rDel">Kapitel löschen</button>');
+    + ch.sections.map(s => `<div class="rs"><textarea class="rh" rows="1" aria-label="Überschrift" placeholder="Überschrift">${esc(s.h)}</textarea><textarea class="rb" rows="2" aria-label="Inhalt">${esc(s.p.join('\n'))}</textarea><div class="strip">${strip(s.p.join('\n'))}</div><button class="addpic" data-act="pics">${ico('img')}Bild hinzufügen</button>${plan ? relInfo(s, plan) + goalSelect(s, plan, ch.sections) : ''}</div>`).join('');
   $('#rBody').scrollTop = 0;
-  if (!isNew) $('#rDel').onclick = () => { if (!confirm('Dieses Kapitel wirklich löschen?')) return; cur.chapters.splice(cur.chapters.indexOf(ch), 1); keep(cur, ch, true); $('#result').close(); theme(cur); };
   if (!$('#result').open) $('#result').showModal();
 }
 const roh = () => { const d = draft(); return {src: d.src, pos: d.pos.trim(), raw: d.text.trim()}; };
-$('#wPlain').onclick = () => { const m = roh(); showResult({...structure(m.raw), ...m}, true); };
+$('#wPlain').onclick = () => { const m = roh(); showResult({...structure(m.raw), ...m}); };
 $('#wGo').onclick = () => gliedern(roh());
 /* statt: Kapitel, das bisher ohne KI abgelegt war und jetzt einsortiert wird */
 async function gliedern(meta, statt) {
@@ -869,13 +984,13 @@ async function gliedern(meta, statt) {
   if (meta.raw.length > 30000) return toast('Die Notiz ist zu lang für einen Durchgang. Teil sie in zwei Notizen auf.');
   $('#rTop').textContent = t.name; $('#think').hidden = false; $('#rBody').hidden = $('#rFoot').hidden = true;
   $('#result').showModal(); const run = asking = new AbortController;
-  try { const res = await askAI(meta.raw, run.signal); if (asking === run && $('#result').open) showResult({...res, ...meta}, true, statt); }
+  try { const res = await askAI(meta.raw, run.signal); if (asking === run && $('#result').open) showResult({...res, ...meta}, statt); }
   catch (e) { if (asking === run && $('#result').open) { $('#result').close(); toast(e.message + ' Dein Text ist noch da.'); } }
 }
 let asking = null;
 $('#result').addEventListener('close', () => { asking?.abort(); asking = null; });
 $('#rSave').onclick = () => {
-  const {ch, isNew} = work, plan = ch.plan, old = ch.sections.map(s => s.p);
+  const {ch} = work, plan = ch.plan;
   ch.title = $('.rt').value.trim() || 'Ohne Titel'; delete ch.demo; delete ch.plan;
   const secs = [...document.querySelectorAll('.rs')].map((el, i) => {
     const s = ch.sections[i], p = el.querySelector('.rb').value.split('\n').map(x => x.trim()).filter(Boolean);
@@ -884,11 +999,11 @@ $('#rSave').onclick = () => {
   }).filter(s => s.p.length);
   ch.sections = secs.map(({rel, goal, ...s}) => s);
   if (!secs.length) return toast('Die Notiz ist leer.');
-  if (isNew) { ch.fresh = !plan; ch.id = uid('k'); ch.reihe = Date.now(); }
+  ch.fresh = !plan; ch.id = uid('k'); ch.reihe = Date.now();
   if (!keep(cur, ch)) return;
-  if (isNew) { cur.chapters.push(ch); const w = work.statt; if (w) { cur.chapters.splice(cur.chapters.indexOf(w), 1); keep(cur, w, true); } else { delete drafts[cur.id]; setz('entwurf/' + cur.id, null); } } else follow(cur, ch, old);
+  { cur.chapters.push(ch); const w = work.statt; if (w) { cur.chapters.splice(cur.chapters.indexOf(w), 1); keep(cur, w, true); } else { delete drafts[cur.id]; setz('entwurf/' + cur.id, null); } }
   if (plan) weave(cur, ch, secs, plan.base);
-  focus = {c: ch, i: -1, flash: isNew, page: plan ? ch.src : isNew ? null : filter};
+  focus = {c: ch, i: -1, flash: true, page: plan ? ch.src : null};
   $('#result').close(); $('#write').close();
   if (plan) { focus = null; filter = null; }
   openTheme(cur);
@@ -992,8 +1107,19 @@ $('#stop').onclick = () => $('#dictate').close();
 $('#dictate').addEventListener('close', () => { const old = rec, t = (said + ' ' + part).trim(); rec = null; old?.abort(); said = part = ''; $('#dictate').classList.remove('live'); if (t) insert(t); });
 
 /* ---------- Neues Thema, neue Quelle ---------- */
+let themaAlt = null, quelleAlt = null;
+function themeForm(t) {
+  themaAlt = t || null; $('#addTheme form').reset(); $('#tName').value = t?.name || ''; $('#tT').textContent = t ? 'Thema bearbeiten' : 'Neues Thema'; $('#tGo').textContent = t ? 'Speichern' : 'Thema anlegen'; $('#tDel').hidden = !t; $('#addTheme').showModal();
+}
+$('#tDel').onclick = () => {
+  const t = themaAlt; if (!confirm(`„${t.name}“ mit ${pl(t.chapters.length, 'Kapitel', 'Kapiteln')} und ${pl(t.sources.length, 'Quelle', 'Quellen')} löschen? Es verschwindet auf allen Geräten.`)) return;
+  clearTimeout(soon); soon = 0; delete drafts[t.id];
+  Object.keys(lager.e).filter(k => lager.e[k].d && (['thema', 'zusammen', 'entwurf'].some(a => k === a + '/' + t.id) || ['quelle', 'kapitel'].some(a => k.startsWith(a + '/' + t.id + '/')))).forEach(k => setz(k, null));
+  themes.splice(themes.indexOf(t), 1); cur = themes[0] || null; filter = null; $('#addTheme').close(); location.hash = ''; toast('Das Thema ist gelöscht.');
+};
 $('#addTheme form').onsubmit = () => {
   const name = $('#tName').value.trim(); if (!name) return;
+  if (themaAlt) { themaAlt.name = name; setz('thema/' + themaAlt.id, {...lager.lies('thema/' + themaAlt.id), name}); return redraw(); }
   const [deep, glow] = palette[themes.length % palette.length];
   const t = {id: uid('thema'), name, deep, glow, sources: [], chapters: []};
   themes.unshift(t); setz('thema/' + t.id, {name, deep, glow, reihe: Date.now()}); openTheme(t);
@@ -1006,7 +1132,18 @@ function srcForm() {
   $('#qPick').hidden = v; $('#qUrlRow').hidden = !v; $('#qUrl').required = v; $('#qByL').textContent = v ? 'Kanal' : 'Autor';
   $('#qUrl').setCustomValidity(v && $('#qUrl').value && !ytId($('#qUrl').value) ? 'Das sieht nicht nach einem YouTube-Link aus.' : '');
 }
-function addSource() { photo = ''; $('#addSrc form').reset(); $('#qThumb').innerHTML = ico('cam'); $('#qHint').textContent = 'Cover fotografieren'; srcForm(); $('#addSrc').showModal(); }
+function addSource(s) {
+  s = s?.id ? s : null; quelleAlt = s; photo = ''; $('#addSrc form').reset(); $('#qThumb').innerHTML = s?.kind === 'book' ? s.pic : ico('cam'); $('#qHint').textContent = s ? 'Anderes Cover wählen' : 'Cover fotografieren';
+  if (s) { $(`#addSrc input[value=${s.kind}]`).checked = true; $('#qTitle').value = s.title; $('#qBy').value = s.by || ''; $('#qUrl').value = s.url || ''; }
+  $('#qKind').hidden = !!s; $('#qT').textContent = s ? 'Quelle bearbeiten' : 'Neue Quelle'; $('#qGo').textContent = s ? 'Speichern' : 'Quelle hinzufügen'; $('#qDel').hidden = !s; srcForm(); $('#addSrc').showModal();
+}
+/* Notizen einer gelöschten Quelle bleiben als eigene Gedanken stehen */
+$('#qDel').onclick = () => {
+  const s = quelleAlt, t = cur, c = t.chapters.filter(c => c.src === s.id);
+  if (!confirm(`„${s.title}“ als Quelle löschen?` + (c.length ? ` ${pl(c.length, 'Kapitel daraus bleibt', 'Kapitel daraus bleiben')} ohne Quelle erhalten.` : ''))) return;
+  c.forEach(c => { c.src = ''; keep(t, c); }); if (drafts[t.id]?.src === s.id) { drafts[t.id].src = ''; persist(); }
+  t.sources.splice(t.sources.indexOf(s), 1); setz(`quelle/${t.id}/${s.id}`, null); filter = null; $('#addSrc').close(); theme(t); toast('Die Quelle ist gelöscht.');
+};
 $('#addSrc form').oninput = srcForm;
 /* Coverfoto verkleinern, damit es in den Speicher passt */
 $('#qFile').onchange = async e => {
@@ -1020,6 +1157,11 @@ $('#qFile').onchange = async e => {
 $('#addSrc form').onsubmit = () => {
   const title = $('#qTitle').value.trim(); if (!title) return;
   const v = kind() === 'video', yt = v && ytId($('#qUrl').value);
+  if (quelleAlt) {
+    const s = quelleAlt, key = `quelle/${cur.id}/${s.id}`; s.title = title; s.by = $('#qBy').value.trim();
+    if (v && yt !== ytId(s.url || '')) { s.url = 'https://www.youtube.com/watch?v=' + yt; s.img = `https://i.ytimg.com/vi/${yt}/mqdefault.jpg`; } else if (photo) s.img = photo;
+    setz(key, {...lager.lies(key), title, by: s.by, url: s.url, img: s.img}); s.pic = cover(s, cur); return redraw();
+  }
   const s = {id: uid('q'), kind: kind(), title, by: $('#qBy').value.trim(), url: v ? 'https://www.youtube.com/watch?v=' + yt : '', img: v ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : photo};
   { const {id, ...q} = s; setz(`quelle/${cur.id}/${id}`, {...q, thema: cur.id, reihe: Date.now()}); } s.pic = cover(s, cur);
   cur.sources.push(s);
@@ -1150,10 +1292,11 @@ document.addEventListener('click', e => {
   ({
     pics: () => { target = d.to || el.closest('.rs')?.querySelector('.rb') || $('#wText'); $('#imgFile').click(); },
     write, scan, backup, ask, mic: dictate, source: addSource,
-    theme: () => { $('#addTheme form').reset(); $('#addTheme').showModal(); },
+    theme: () => themeForm(),
     back: () => location.hash = '',
     sort: () => { const c = cur.chapters[el.closest('.chap').dataset.ch], bilder = c.sections.flatMap(s => s.p.filter(isPic)); gliedern({src: c.src, pos: c.pos, raw: [c.sections.map(s => s.p.filter(p => !isPic(p)).join('\n')).join('\n\n'), ...bilder].join('\n')}, c); },
-    edit: () => showResult(cur.chapters[el.closest('.chap').dataset.ch], false),
+    edit: () => { const c = el.closest('.chap').dataset; 'm' in c ? bearbeite(cur.merged[c.m], true, +d.i) : bearbeite(cur.chapters[c.ch], false, +d.i); }, editX,
+    themeEdit: () => themeForm(cur), srcEdit: () => addSource(srcOf(cur, d.id)),
     all: () => { const open = el.textContent.startsWith('Alles auf'); el.closest('.paper').querySelectorAll('.chap, .sec:not(.orig)').forEach(x => x.open = open); el.textContent = open ? 'Alles zuklappen' : 'Alles aufklappen'; },
     find: () => { $('#q').value = ''; find(); $('#search').showModal(); $('#q').focus(); },
     mode: () => { mode = mode === 'stack' ? 'grid' : 'stack'; route(); }
