@@ -253,21 +253,25 @@ dialog::backdrop{background:#0009}
 .result p{font-size:14px;margin-bottom:10px}
 .del{display:block;margin:22px auto 0;padding:10px 14px;font-weight:600;color:#a3151c}
 
-/* Kamera */
-.lens{flex:1;min-height:0;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5b4a3c,#1d1713)}
-.leaf{width:80%;padding:34px 28px;background:linear-gradient(90deg,#cfcac0,#f4f1ea 14%,#f7f5ef);color:#232020;transform:rotateX(9deg) rotateZ(-1.6deg);font:400 17px/1.7 Literata,Georgia,serif;box-shadow:0 30px 60px #000a;transition:transform .5s}
-.leaf i{display:block;height:7px;margin:0 0 14px;border-radius:4px;background:#23202055;filter:blur(1.4px)}
-.leaf .m{margin:20px 0;transition:.5s}
-.leaf .m span{background:#ffe55c;padding:2px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Scannen */
+.lens{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:#0006}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lens p{padding:0 32px;text-align:center;line-height:1.5}
+.lens img:not([hidden])+p{position:absolute;bottom:14px;margin:0 16px;padding:9px 16px;border-radius:14px;background:#000c;font-size:14px}
+.lens p:empty{display:none!important}
 .beam{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,color-mix(in oklab,var(--glow) 65%,transparent));border-bottom:2px solid var(--glow);opacity:0}
-.busy .beam{opacity:1;animation:beam 1.5s ease-in-out both}
+.busy .beam{opacity:1;animation:beam 1.9s ease-in-out infinite alternate}
 @keyframes beam{to{top:100%}}
-.busy .leaf{transform:none}
-.found .leaf i{opacity:.18}
-.found .leaf .m{transform:scale(1.07)}
-.shoot{padding:20px 20px max(26px,env(safe-area-inset-bottom));text-align:center}
-.shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #0b0b0c;box-shadow:0 0 0 3px #fff;margin-top:14px}
-.shutter:disabled{opacity:.35}
+.found{display:none;overflow-y:auto;padding:14px 18px 6px}
+.has .found{display:block;flex:1.6;min-height:0}
+.found .seg{margin:0 0 12px;background:#ffffff1a}
+.found .notice{background:#ffe9a8;color:#231c05}
+.found small{display:block;margin:14px 2px 6px;opacity:.75}
+.found .hit1{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 8px;border-radius:16px;background:#ffffff14;font-size:15.5px;line-height:1.5;cursor:pointer}
+.found .hit1 input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--glow)}
+.found .hit1:has(input:not(:checked)){opacity:.5}
+.found mark{background:var(--glow);color:#111;border-radius:3px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.save.second{background:#ffffff1f;color:inherit}
 
 /* Diktat */
 #dictate{background:radial-gradient(90% 50% at 50% 100%,color-mix(in oklab,var(--glow) 55%,transparent),transparent),var(--deep)}
@@ -340,8 +344,11 @@ dialog::backdrop{background:#0009}
 
 <dialog id="scan" class="full" aria-label="Seite scannen">
   <div class="top"><button class="round" data-close aria-label="Schließen"><svg class="ico"><use href="#i-x"/></svg></button><span>Seite scannen</span></div>
-  <div class="lens"><div class="leaf" id="leaf"></div><div class="beam"></div></div>
-  <div class="shoot"><div id="sHint" role="status"></div><button class="shutter" id="shutter" aria-label="Foto aufnehmen"></button></div>
+  <div class="lens"><img id="sImg" alt="Dein Foto der Buchseite" hidden><p id="sHint" role="status"></p><div class="beam"></div></div>
+  <div class="found" id="sBody"></div>
+  <div class="foot" id="sPick"><button class="save second" id="sFile">Bild auswählen</button><button class="save" id="sCam">Foto aufnehmen</button></div>
+  <div class="foot" id="sFoot" hidden><button class="save second" id="sAgain">Neues Foto</button><button class="save" id="sTake">Übernehmen</button></div>
+  <input type="file" id="sIn" accept="image/*" hidden>
 </dialog>
 
 <dialog id="dictate" class="full" aria-label="Diktieren">
@@ -888,23 +895,67 @@ $('#rSave').onclick = () => {
   if (plan) { const box = pageOf(null), hits = [...box.querySelectorAll(`.ref[data-ref^="${cur.chapters.indexOf(ch)}."]`)]; hits.forEach(h => { for (let d = h.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; }); const li = hits[0]?.closest('li'); if (li) requestAnimationFrame(() => { box.scrollTop += li.getBoundingClientRect().top - box.getBoundingClientRect().top - 150; }); toast(`Einsortiert. ${pl(new Set(hits.map(h => h.closest('.chap'))).size, 'Kapitel ist', 'Kapitel sind')} aufgeklappt.`); }
 };
 
-/* ---------- Scannen und Diktieren (nachgestellt), landen beide im Schreibfeld ---------- */
+/* ---------- Scannen und Diktieren, landen beide im Schreibfeld ---------- */
 let timers = [];
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const clear = () => { timers.forEach(clearTimeout); timers = []; };
 ['#scan', '#dictate', '#result'].forEach(s => $(s).addEventListener('close', clear));
-function scan() {
-  const t = 'Hier steht später der Text, den du im Buch markiert hast. (Scannen ist noch nicht eingebaut.)';
-  const lines = s => range(5, i => `<i style="width:${i === 4 ? 58 : 94 + (i * s) % 7}%"></i>`);
-  $('#leaf').innerHTML = lines(3) + `<div class="m"><span>${esc(t)}</span></div>` + lines(5);
-  $('#sHint').textContent = 'Markierte Stelle ins Bild holen';
-  $('#scan').classList.remove('busy', 'found'); $('#shutter').disabled = false; $('#scan').showModal();
-  $('#shutter').onclick = () => {
-    $('#shutter').disabled = true; $('#scan').classList.add('busy'); $('#sHint').textContent = 'Markierung wird gelesen …';
-    later(() => { $('#scan').classList.add('found'); $('#sHint').textContent = 'Markierung gefunden'; }, 1400);
-    later(() => { $('#scan').close(); insert(t); }, 2300);
-  };
+/* Foto verkleinern: scharf genug zum Lesen, klein genug für die Übertragung vom Handy */
+async function seite(f) {
+  const b = await createImageBitmap(f);
+  for (const [kante, q] of [[2000, .85], [2000, .72], [1700, .72], [1400, .7]]) {
+    const k = Math.min(1, kante / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    const u = c.toDataURL('image/jpeg', q); if (u.length < 900000) return u;
+  }
+  throw new Error('zu groß');
 }
+let gescannt = null, lesen = null;
+const scanTeil = x => { $('#sPick').hidden = x !== 'wahl'; $('#sFoot').hidden = x !== 'fertig'; $('#scan').classList.toggle('busy', x === 'liest'); $('#scan').classList.toggle('has', x === 'fertig'); };
+function scan() {
+  lesen?.abort(); lesen = gescannt = null; $('#sImg').hidden = true; $('#sImg').removeAttribute('src'); $('#sBody').innerHTML = '';
+  $('#sHint').textContent = 'Claude liest nur, was du mit Textmarker markiert hast. Die Seite darf auch quer liegen.';
+  scanTeil('wahl'); if (!$('#scan').open) $('#scan').showModal();
+}
+$('#sCam').onclick = () => { $('#sIn').setAttribute('capture', 'environment'); $('#sIn').click(); };
+$('#sFile').onclick = () => { $('#sIn').removeAttribute('capture'); $('#sIn').click(); };
+$('#sAgain').onclick = scan;
+$('#sIn').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) liesSeite(f); };
+async function liesSeite(f) {
+  let u; try { u = await seite(f); } catch { $('#sHint').textContent = 'Dieses Bild lässt sich nicht öffnen. Nimm ein JPG oder PNG.'; return; }
+  if (!$('#scan').open) return;
+  $('#sImg').src = u; $('#sImg').hidden = false; $('#sHint').textContent = 'Claude liest deine Markierungen …'; scanTeil('liest');
+  const run = lesen = new AbortController;
+  try {
+    const {ergebnis: e} = await call('scannen', {bild: u.slice(u.indexOf(',') + 1)}, run.signal); if (lesen !== run) return;
+    gescannt = {seiten: [...new Set(e.stellen.map(s => s.seite.trim()).filter(Boolean))], unsicher: e.unsicher,
+      teile: [...e.stellen.filter(s => s.satz.trim()).map(s => ({...s, satz: s.satz.replace(/\s+/g, ' ').trim()})), ...e.handschrift.filter(t => t.trim()).map(t => ({hand: true, satz: t.replace(/\s+/g, ' ').trim()}))]};
+    if (!gescannt.teile.length) { $('#sHint').textContent = 'Auf diesem Foto habe ich nichts Markiertes gefunden.'; return scanTeil('wahl'); }
+    $('#sHint').textContent = ''; scanTeil('fertig'); zeigScan();
+  } catch (e) { if (lesen === run) { $('#sHint').textContent = e.message; scanTeil('wahl'); } }
+}
+/* Nur Markiertes: die markierten Teile eines Satzes, Lücken als … */
+const nurMark = t => [...t.matchAll(/==(.+?)==/g)].map(m => m[1].trim()).join(' … ') || t;
+const knapp = () => localStorage.getItem('randnotiz-scan') === 'kurz';
+function zeigScan() {
+  const g = gescannt, kurz = knapp(); let kopf = null;
+  $('#sBody').innerHTML = `<div class="seg"><label><input type="radio" name="sArt" value="satz" ${kurz ? '' : 'checked'}>Ganze Sätze</label><label><input type="radio" name="sArt" value="kurz" ${kurz ? 'checked' : ''}>Nur Markiertes</label></div>`
+    + (g.unsicher.length ? `<div class="notice"><b>Schau hier genau hin</b><ul>${g.unsicher.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '')
+    + g.teile.map((s, n) => { const k = s.hand ? 'Von Hand geschrieben' : [s.seite && 'Seite ' + s.seite, s.ueberschrift].filter(Boolean).join(' · '), neu = k !== kopf; kopf = k;
+      return `${neu && k ? `<small>${esc(k)}</small>` : ''}<label class="hit1"><input type="checkbox" data-n="${n}" ${s.aus ? '' : 'checked'}><span>${s.wichtig ? '❗ ' : ''}${s.hand ? esc(s.satz) : kurz ? esc(nurMark(s.satz)) : esc(s.satz).replace(/==(.+?)==/g, '<mark>$1</mark>')}</span></label>`; }).join('');
+  $('#sTake').disabled = g.teile.every(s => s.aus);
+}
+$('#sBody').addEventListener('change', e => {
+  if (e.target.name === 'sArt') { localStorage.setItem('randnotiz-scan', e.target.value); const y = $('#sBody').scrollTop; zeigScan(); $('#sBody').scrollTop = y; }
+  else { gescannt.teile[e.target.dataset.n].aus = !e.target.checked; $('#sTake').disabled = gescannt.teile.every(s => s.aus); }
+});
+$('#sTake').onclick = () => {
+  const g = gescannt, d = draft(), t = g.teile.filter(s => !s.aus).map(s => (s.wichtig ? '❗ ' : '') + (s.hand || !knapp() ? s.satz : nurMark(s.satz))).join('\n');
+  const neu = [...new Set(g.teile.filter(s => !s.aus && s.seite?.trim()).map(s => s.seite.trim()))].filter(x => !d.pos.split(/[,\s]+/).includes(x));
+  if (neu.length) d.pos = [d.pos.trim(), ...neu].filter(Boolean).join(', ');
+  $('#scan').close(); insert(t);
+};
+$('#scan').addEventListener('close', () => { lesen?.abort(); lesen = gescannt = null; $('#sImg').removeAttribute('src'); });
 $('#wave').innerHTML = range(27, i => `<i style="--h:${(.25 + .7 * Math.abs(Math.sin(i * 1.7)) * Math.sin((i + 1) / 28 * Math.PI)).toFixed(2)};animation-delay:-${(i * .37 % 1).toFixed(2)}s"></i>`);
 /* Spracherkennung des Browsers. Sie kann immer nur eine Sprache, deshalb der Umschalter. */
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
